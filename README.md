@@ -1,10 +1,10 @@
 <div align="center">
 
-# ❄️ Random Bot 1.7.0
+# ❄️ Random Bot 1.7.1
 
 **Winter Update 2026–2027 · Mentral.dev Studio >_**
 
-![Version](https://img.shields.io/badge/version-1.7.0-FF7900?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.7.1-FF7900?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
 ![Mentral API](https://img.shields.io/badge/Mentral-API-FF7900?style=for-the-badge)
