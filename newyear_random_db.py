@@ -446,13 +446,13 @@ import threading
 import os
 
 _winter_lock = threading.RLock()
-_winter_file = Path(__file__).resolve().parent / 'Newyear_random.db'
+_winter_file = Path(os.environ["RANDOM_WINTER_DB"])
 
 
 def init(db_path=None):
     global _winter_file
     with _winter_lock:
-        target = Path(db_path or 'Newyear_random.db')
+        target = Path(db_path or os.environ['RANDOM_WINTER_DB'])
         if not target.is_absolute():
             target = Path(__file__).resolve().parent / target
         _winter_file = target.resolve()

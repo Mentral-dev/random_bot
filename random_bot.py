@@ -25,15 +25,15 @@ from mentral_api import ROLE # отдельная база события Random
 
 
 # ======= Настройка ======
-DB_NAME = str(Path(__file__).resolve().parent / "Random_bot.1.7.db")
-WINTER_DB_NAME = "Newyear_random.db"
+DB_NAME = os.environ["DATABASE_PATH"]
+WINTER_DB_NAME = os.environ["RANDOM_WINTER_DB"]
 DEVELOPER_CHAT_ID = 1234567890
 # ========================
-TOKEN = "token"
-MENTRAL_API_KEY = "Mentral_api"
+TOKEN = os.environ["BOT_TOKEN"]
+MENTRAL_API_KEY = os.environ["MENTRAL_API_KEY"]
 
 bot = telebot.TeleBot(TOKEN, use_class_middlewares=True)
-mentral_bot = mentral_api.MentralAPI(api_key=MENTRAL_API_KEY, bot=bot)
+mentral_bot = mentral_api.MentralAPI(api_key=MENTRAL_API_KEY, api_url=os.environ["MENTRAL_API_URL"], bot=bot)
 
 
 class EarlyWinterSplashMiddleware(BaseMiddleware):
@@ -2993,7 +2993,7 @@ holiday_events = HolidayEvents(
     bot=bot,
     api=mentral_bot,
     main_db=DB_NAME,
-    event_db=Path(__file__).resolve().parent / "Newyear_random.db",
+    event_db=Path(WINTER_DB_NAME),
     create_user=create_user,
     profile_titles=PROFILE_TITLES,
 )
@@ -3151,7 +3151,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 
-_punishment_DB_PATH = Path(__file__).resolve().parent / DB_NAME
+_punishment_DB_PATH = Path(DB_NAME)
 _punishment_TIME_RE = re.compile(r"^(\d+)(h|d|mo|y)$", re.I)
 
 
@@ -7336,7 +7336,7 @@ def handle_messages(message):
 # ==============================
 
 # Общая папка logs находится над папками Random_bot и Master_bot.
-LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
+LOG_DIR = Path(os.environ["LOG_DIR"])
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = LOG_DIR / "random_bot.log"
 error_logger = logging.getLogger("random_bot.errors")
